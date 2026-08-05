@@ -1,0 +1,257 @@
+{
+  "name": "Lab_Telegram_Sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d8190ccb-fae0-45e0-a5bd-f2889915dc16",
+      "name": "Telegram Trigger",
+      "webhookId": "ab550d7e-04f8-4b04-a622-eecf23e2afcc",
+      "credentials": {
+        "telegramApi": {
+          "id": "P02A5WLVUIsrsM9u",
+          "name": "Telegram account 8"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8bd2c763-4177-4cc2-8c08-13335c9c6c07",
+              "name": "Name",
+              "value": "={{ $json.message.from.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "cb08deb8-a1e3-4051-b5bd-cffb5c058319",
+              "name": "Username",
+              "value": "={{ $json.message.from.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "eb6716d1-aeeb-4e9b-964c-a23cfee0d412",
+              "name": "Message",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "814b6a62-2e16-40c9-badf-1c01f4da1ddf",
+              "name": "Chat ID",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "1c06f5af-3ca0-421b-86ee-fe11a4ec1abf",
+              "name": "Timestamp",
+              "value": "={{ DateTime.fromSeconds($json.message.date).toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fd29a6c9-ab2e-4dae-a1cb-c0259eb13b4a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appRkBElpOyJHNLYb",
+          "mode": "list",
+          "cachedResultName": "Order Tracker",
+          "cachedResultUrl": "https://airtable.com/appRkBElpOyJHNLYb"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblX8nDG5ljfoEFhp",
+          "mode": "list",
+          "cachedResultName": "Messages",
+          "cachedResultUrl": "https://airtable.com/appRkBElpOyJHNLYb/tblX8nDG5ljfoEFhp"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Username": "={{ $json.Username }}",
+            "Message": "={{ $json.Message }}",
+            "Chat ID": "={{ $json[\"Chat ID\"] }}",
+            "Timestamp": "={{ $json.Timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Chat ID",
+              "displayName": "Chat ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b1ee00fa-93e4-49cf-9451-6aec3c743910",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8Kre09FuPhmcoTAb",
+          "name": "Airtable Personal Access Token account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Telegram Trigger": [
+      {
+        "json": {
+          "update_id": 126250542,
+          "message": {
+            "message_id": 3,
+            "from": {
+              "id": 6402398842,
+              "is_bot": false,
+              "first_name": "Adam",
+              "language_code": "en"
+            },
+            "chat": {
+              "id": 6402398842,
+              "first_name": "Adam",
+              "type": "private"
+            },
+            "date": 1785920456,
+            "text": "I want two chocolate cakes for Saturday"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Edit Fields": [
+      {
+        "json": {
+          "Name": "Adam",
+          "Username": "Adam",
+          "Message": "I want two chocolate cakes for Saturday",
+          "Chat ID": "6402398842",
+          "Timestamp": "2026-08-05T11:00:56.000+02:00"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ecbfaf5e-eb69-44f7-97f9-1ceee7160c95",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "00cafa1eb8a383ac595b6bbf54c5f8acd05d9d1462911bd4a0edac031509b829"
+  },
+  "id": "K4zNqo49e2ho5glN",
+  "tags": []
+}
